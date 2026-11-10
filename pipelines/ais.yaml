@@ -1,0 +1,29 @@
+seed: 0
+pipeline:
+  - {kind: ColumnGap, columns: [Latitude, Longitude],
+     percentage: 0.10, min_duration_s: 60, max_duration_s: 900}
+  - {kind: ColumnGap, columns: [SOG, COG, Heading],
+     percentage: 0.10, min_duration_s: 60, max_duration_s: 900}
+
+  - {kind: PositionNoise, sigma_m: 150, percentage: 0.15}
+
+  - {kind: ColumnNoise, column: SOG,     sigma: 1.0,  percentage: 0.15}
+  - {kind: ColumnNoise, column: COG,     sigma: 10.0, percentage: 0.15, wrap_degrees: 360}
+  - {kind: ColumnNoise, column: Heading, sigma: 10.0, percentage: 0.15, wrap_degrees: 360}
+
+  - {kind: ColumnSwap, column: SOG,     percentage: 0.05}
+  - {kind: ColumnSwap, column: Heading, percentage: 0.05}
+
+  # Not clipped to the observed range: clipping put every spike on the column
+  # maximum (old + 4 IQR exceeds it for most moving vessels).
+  - {kind: ColumnSpike, column: SOG,     intensity: 4.0, percentage: 0.05, positive_only: true,
+     clip_to_observed: false}
+  - {kind: ColumnSpike, column: Heading, percentage: 0.05, wrap_degrees: 360}
+
+  - {kind: RemovePerEntity, columns: ["Ship type", "Length", "Draught"],
+     percentage_of_entities: 0.2}
+
+  - {kind: ColumnGap, columns: [MMSI],
+     percentage: 0.10, min_duration_s: 60, max_duration_s: 900}
+  - {kind: Spoofing, identity_col: MMSI,
+     percentage_of_entities: 0.05, min_duration_s: 60, max_duration_s: 900}

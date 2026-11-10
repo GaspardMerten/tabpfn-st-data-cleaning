@@ -1,0 +1,11 @@
+seed: 0
+pipeline:
+  - {kind: ColumnGap, columns: [latitude, longitude],
+     percentage: 0.10, min_duration_s: 60, max_duration_s: 900}
+  - {kind: PositionNoise, sigma_m: 50, percentage: 0.15}
+  - {kind: ColumnGap, columns: [bearing],
+     percentage: 0.05, min_duration_s: 60, max_duration_s: 900}
+  - {kind: ColumnNoise, column: bearing, sigma: 15.0, percentage: 0.15, wrap_degrees: 360}
+  - {kind: ColumnSwap,  column: bearing, percentage: 0.05}
+  - {kind: ColumnGap, columns: [vehicle_id],
+     percentage: 0.05, min_duration_s: 60, max_duration_s: 900}

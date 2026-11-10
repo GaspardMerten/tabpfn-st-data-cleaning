@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+/dataset/
+/runs/
+*.egg-info/
+.pytest_cache/
+.idea/
+/logs/
+/smoke/
+.claude/
